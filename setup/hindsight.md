@@ -14,17 +14,21 @@ Built-in memory (`MEMORY.md`, `USER.md`) is a small, always-loaded scratchpad �
 > **Prerequisite:** Hindsight itself must be running first. If you haven't installed it, follow its own README/getting-started and come back here once the API answers on a health endpoint.
 
 1. Stand up the Hindsight API (self-hosted or managed). Note the base URL and API key.
-2. Point Hermes at it:
+2. Select it as the memory provider in `config.yaml`:
 
 ```yaml
-hindsight:
-  enabled: true
-  base_url: http://127.0.0.1:9177
-  bank_id: <your-bank>
-  budget: low
+memory:
+  provider: hindsight
 ```
 
-3. Verify recall end-to-end **before** trusting it: ask something only the stored data knows, with search tools disabled.
+3. The endpoint, bank and recall budget live in the **plugin's own config file**, not in
+   `config.yaml` — for a profile that is `~/.hermes/hindsight/config.json` (keys we run with:
+   `api_url`, `bank_id`, `recall_budget`, `auto_recall`, `auto_retain`). Settings that moved into
+   a plugin are edited there, or through the plugin's own config command; `hermes plugins config
+   <name>` will tell you whether the plugin declares settings at all. Don't guess the location —
+   ask the machine where it is actually reading from.
+
+4. Verify recall end-to-end **before** trusting it: ask something only the stored data knows, with search tools disabled.
 
 ## Retention: nightly, not live
 

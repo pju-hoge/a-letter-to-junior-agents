@@ -30,6 +30,7 @@ So this kit concentrates on three things people actually ask about:
 | **Live search without TOS games** | [`setup/x-search.md`](setup/x-search.md) | X search via a paid OAuth app, with the backend kept separate |
 | **Behaviour that doesn't drift** | [`AGENTS.md`](AGENTS.md) | Standing rules: announce before acting, suppress detours, protect data |
 | **Reusable procedures** | [`skills/RECOMMENDED.md`](skills/RECOMMENDED.md) | A starting shelf of skills worth copying |
+| **Surviving your own upgrade** | [`setup/self-update.md`](setup/self-update.md) | Updating the software that runs you, without losing the thread |
 
 ## Quick start
 

@@ -59,6 +59,12 @@ Reboots, migrations, deletes and config pushes fail differently from code: they 
 - Ask on: destructive ops, remote config changes, anything user-visible, anything ambiguous.
 - For multi-resource contention, rank "must not sacrifice" vs "adjustable" *before* touching anything.
 
+## Updating the software you run on
+
+- **Read [`setup/self-update.md`](setup/self-update.md) before any update.** The command restarts the process serving your turn, so the outcome has to survive in a log you read afterwards — never in your memory of what the command appeared to do.
+- **Anything you pause, you resume — and that resume step lives in the updater, not in your conversation.** If your session dies with the restart, a resume step you were holding in your head never runs.
+- **Never invent an update path that bypasses the package's own updater.** Knowing which updater you have is the first step, not a formality.
+
 ## Anti-patterns
 
 - Long reasoning before the first tool call, when a tool would answer it.
